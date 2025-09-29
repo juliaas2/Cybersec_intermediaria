@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Anti-Rastreador - Relatório</title>
+    <style>
+      body { font-family: Arial, sans-serif; width: 360px; padding: 12px; }
+      h1 { font-size: 16px; margin: 0 0 8px 0; }
+      .section { margin-bottom: 10px; }
+      .label { font-weight: bold; font-size: 13px; margin-bottom: 4px; }
+      #blockedList { max-height: 120px; overflow-y: auto; border: 1px solid #ddd; padding: 6px; background:#fafafa; }
+      #storageInfo { font-size: 13px; color: #333; word-break: break-word; }
+      #score { font-size: 20px; font-weight: bold; margin-bottom: 6px; }
+      button { padding: 6px 10px; cursor: pointer; margin-right:6px; }
+      .small { font-size: 12px; color: #666; }
+    </style>
+  </head>
+  <body>
+    <h1>Anti-Rastreador</h1>
+    <div id="score" title="Pontuação de privacidade">Pontuação: --</div>
+
+    <div class="section">
+      <div class="label">Bloqueios (aba atual):</div>
+      <div id="blockedList"><i>Carregando...</i></div>
+    </div>
+
+    <div class="section">
+      <div class="label">Storage / Cookies / Fingerprint:</div>
+      <div id="storageInfo">Aguardando dados...</div>
+    </div>
+
+    <div class="section">
+      <button id="refreshBtn">Atualizar</button>
+      <button id="openOptions">Opções</button>
+      <button id="clearBtn">Limpar log (esta aba)</button>
+    </div>
+
+    <div class="section small">
+      <div><strong>Método de pontuação (exemplo):</strong></div>
+      <div>-10 por cada tracker bloqueado; -2 por cookie de 3ª parte; -5 por uso de indexedDB; -10 por canvas fingerprint detectado.</div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
