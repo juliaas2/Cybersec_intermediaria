@@ -1,45 +1,128 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <title>Anti-Rastreador - Relatório</title>
+    <title>Anti-Rastreador</title>
     <style>
-      body { font-family: Arial, sans-serif; width: 360px; padding: 12px; }
-      h1 { font-size: 16px; margin: 0 0 8px 0; }
-      .section { margin-bottom: 10px; }
-      .label { font-weight: bold; font-size: 13px; margin-bottom: 4px; }
-      #blockedList { max-height: 120px; overflow-y: auto; border: 1px solid #ddd; padding: 6px; background:#fafafa; }
-      #storageInfo { font-size: 13px; color: #333; word-break: break-word; }
-      #score { font-size: 20px; font-weight: bold; margin-bottom: 6px; }
-      button { padding: 6px 10px; cursor: pointer; margin-right:6px; }
-      .small { font-size: 12px; color: #666; }
+      :root {
+        --bg: #f5f7fa;
+        --card-bg: #ffffff;
+        --primary: #2563eb;
+        --danger: #dc2626;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --radius: 10px;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        width: 380px;
+      }
+      header {
+        background: var(--primary);
+        color: #fff;
+        padding: 12px 16px;
+        border-radius: 0 0 var(--radius) var(--radius);
+      }
+      header h1 {
+        font-size: 18px;
+        margin: 0;
+      }
+      .container {
+        padding: 12px;
+      }
+      .card {
+        background: var(--card-bg);
+        border-radius: var(--radius);
+        padding: 12px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      }
+      .label {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 6px;
+        color: var(--primary);
+      }
+      #score {
+        font-size: 22px;
+        font-weight: bold;
+        margin: 0;
+      }
+      #blockedList, #storageInfo {
+        font-size: 13px;
+        line-height: 1.4;
+        max-height: 120px;
+        overflow-y: auto;
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: var(--radius);
+        padding: 8px;
+      }
+      .buttons {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      button {
+        flex: 1;
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 8px;
+        border-radius: var(--radius);
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      .small {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .empty {
+        font-style: italic;
+        color: var(--muted);
+      }
     </style>
   </head>
   <body>
-    <h1>Anti-Rastreador</h1>
-    <div id="score" title="Pontuação de privacidade">Pontuação: --</div>
+    <header>
+      <h1>Anti-Rastreador</h1>
+    </header>
+    <div class="container">
+      <div class="card">
+        <div class="label">Pontuação de privacidade</div>
+        <p id="score">--</p>
+      </div>
 
-    <div class="section">
-      <div class="label">Bloqueios (aba atual):</div>
-      <div id="blockedList"><i>Carregando...</i></div>
+      <div class="card">
+        <div class="label">Bloqueios (aba atual)</div>
+        <div id="blockedList" class="empty">Carregando...</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Storage / Cookies / Fingerprint</div>
+        <div id="storageInfo" class="empty">Coletando dados...</div>
+      </div>
+
+      <div class="buttons">
+        <button id="refreshBtn">🔄 Atualizar</button>
+        <button id="openOptions">⚙️ Opções</button>
+        <button id="clearBtn">🗑️ Limpar</button>
+      </div>
+
+      <div class="small">
+        <strong>Método de pontuação (exemplo):</strong><br>
+        −10 por rastreador • −2 cookie 3ª parte • −5 IndexedDB • −10 canvas
+      </div>
     </div>
-
-    <div class="section">
-      <div class="label">Storage / Cookies / Fingerprint:</div>
-      <div id="storageInfo">Aguardando dados...</div>
-    </div>
-
-    <div class="section">
-      <button id="refreshBtn">Atualizar</button>
-      <button id="openOptions">Opções</button>
-      <button id="clearBtn">Limpar log (esta aba)</button>
-    </div>
-
-    <div class="section small">
-      <div><strong>Método de pontuação (exemplo):</strong></div>
-      <div>-10 por cada tracker bloqueado; -2 por cookie de 3ª parte; -5 por uso de indexedDB; -10 por canvas fingerprint detectado.</div>
-    </div>
-
     <script src="popup.js"></script>
   </body>
 </html>
